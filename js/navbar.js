@@ -34,7 +34,7 @@ const links = `
     <a href="${prefix}directory.html">Directorio</a>
     <a href="${prefix}directory.html?sort=new">Novedades</a>
     <a href="${prefix}perfil.html#favs">Favoritos</a>
-    <a href="${prefix}perfil.html#history">Historial</a>
+    <a href="${prefix}perfil.html#history">Seguir leyendo</a>
     <a href="${prefix}directory.html?sort=random">🎲 Sorpréndeme</a>`;
 
 // Inyectar el menú

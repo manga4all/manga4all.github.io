@@ -37,7 +37,7 @@ async function loadUserFavorites(favIds) {
         const snap = await getDoc(doc(db, "mangas", id));
         if (snap.exists()) {
             const m = snap.data();
-            grid.innerHTML += `<div class="manga-card-perfil"><a href="manga.html?id=${id}"><div class="card-img-container"><img src="${m.cover || m.image}"></div><h4>${m.title}</h4></a></div>`;
+            grid.innerHTML += `<div class="manga-card-perfil"><a href="manga.html?id=${id}"><div class="card-img-container"><img referrerpolicy="no-referrer" src="${m.cover || m.image}"></div><h4>${m.title}</h4></a></div>`;
         }
     }
 }
@@ -54,7 +54,7 @@ async function loadFullHistory(historyMap, userId) {
         const card = document.createElement('div');
         card.className = 'manga-card-perfil';
         card.id = `hist-${m.id}`;
-        card.innerHTML = `<div class="card-img-container"><a href="reader.html?manga=${m.id}&number=${m.chapter}&scroll=true&savedScroll=${m.scrollPos || 0}"><img src="${m.image}"><div class="chapter-badge">Cap. ${m.chapter}</div></a><button class="drop-btn" data-id="${m.id}" style="position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.8); color:#ff0055; border:1px solid #ff0055; border-radius:50%; width:26px; height:26px; cursor:pointer; font-weight:bold; z-index:10; display:flex; align-items:center; justify-content:center;">×</button></div><h4>${m.title}</h4>`;
+        card.innerHTML = `<div class="card-img-container"><a href="reader.html?manga=${m.id}&number=${m.chapter}"><img referrerpolicy="no-referrer" src="${m.image}"><div class="chapter-badge">Cap. ${m.chapter}</div></a><button class="drop-btn" data-id="${m.id}" style="position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.8); color:#ff0055; border:1px solid #ff0055; border-radius:50%; width:26px; height:26px; cursor:pointer; font-weight:bold; z-index:10; display:flex; align-items:center; justify-content:center;">×</button></div><h4>${m.title}</h4>`;
         grid.appendChild(card);
     });
     grid.addEventListener('click', async (e) => {

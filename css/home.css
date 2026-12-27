@@ -70,3 +70,9 @@ html body .hero h2, html body .hero h1 { font-family: 'Anton', sans-serif !impor
     .genre-tile { height: 92px; }
     .genre-tile span { font-size: 1.15rem; }
 }
+
+/* --- SEGUIR LEYENDO --- */
+.section-head a[hidden] { display: none; }
+.history-text { overflow: hidden; flex: 1; }
+.history-bar { height: 4px; margin-top: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.history-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }

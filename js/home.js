@@ -1,6 +1,6 @@
 import { db } from "./firebase.js";
 import { getCatalog, esc, slug } from "./catalog.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { userReady, listProgress } from "./progress.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
@@ -81,34 +81,31 @@ async function loadHome() {
     }
 }
 
-// --- Continuar leyendo ---
-onAuthStateChanged(getAuth(), async (user) => {
-    let items = [];
+// --- Seguir leyendo ---
+async function renderContinue() {
+    let items = [], user = null;
     try {
-        if (user) {
-            const snap = await getDoc(doc(db, "users", user.uid));
-            if (snap.exists()) items = Object.values(snap.data().readingHistory || {}).sort((a, b) => b.time - a.time).slice(0, 10);
-        } else {
-            const local = localStorage.getItem("manga_last_seen");
-            if (local) items = [JSON.parse(local)];
-        }
+        user = await userReady;
+        items = await listProgress(user);
     } catch (e) { console.error(e); }
-    if (!items.length) return;
 
-    const cards = await Promise.all(items.map(async (m) => {
-        let reader = "reader.html";
-        try {
-            const s = await getDoc(doc(db, "mangas", m.id));
-            if (s.exists() && String(s.data().tipo) === "2") reader = "ReaderBB.html";
-        } catch (e) {}
-        return `<a href="${reader}?manga=${esc(m.id)}&number=${esc(m.chapter)}&scroll=true&savedScroll=${m.imageIndex || 0}" class="history-item">
-                    <img referrerpolicy="no-referrer" src="${esc(m.image)}" alt="">
-                    <div style="overflow:hidden"><small>REANUDAR</small><h3>${esc(m.title)}</h3><p>Capítulo ${esc(m.chapter)}</p></div>
-                </a>`;
-    }));
-    $("continue-track").innerHTML = cards.join("");
-    $("continue-container").style.display = "block";
-});
+    $("continue-container").style.display = items.length ? "block" : "none";
+    $("continue-all").hidden = !user;
+    $("continue-track").innerHTML = items.map(m => `
+        <a href="reader.html?manga=${encodeURIComponent(m.id)}&number=${encodeURIComponent(m.chapter)}" class="history-item">
+            <img referrerpolicy="no-referrer" src="${esc(m.image)}" alt="">
+            <div class="history-text">
+                <small>REANUDAR</small>
+                <h3>${esc(m.title)}</h3>
+                <p>Capítulo ${esc(m.chapter)}${m.pages ? ` · pág. ${(m.imageIndex || 0) + 1}/${m.pages}` : ""}</p>
+                ${m.pages ? `<div class="history-bar"><i style="width:${Math.round(((m.imageIndex || 0) + 1) / m.pages * 100)}%"></i></div>` : ""}
+            </div>
+        </a>`).join("");
+}
+
+renderContinue();
+// Al volver con el botón "atrás" el navegador no recarga la página: se actualiza aquí
+addEventListener("pageshow", (e) => { if (e.persisted) renderContinue(); });
 
 // Los módulos corren en orden, así que Firebase ya está iniciado por navbar.js
 loadHome();

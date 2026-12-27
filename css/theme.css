@@ -144,10 +144,6 @@ html body .menu-btn.active { background: var(--accent-soft); color: var(--accent
 html body .input-group input,
 html body .input-group select { background: var(--surface-2); border-color: var(--border); color: var(--text); }
 
-/* --- LECTOR (las páginas siempre sobre negro) --- */
-html body .reader-nav { background: var(--nav-bg); border-color: var(--border); }
-html body .list-btn { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-html body .btn-nav.disabled { background: var(--surface-2) !important; color: var(--text-muted) !important; }
 
 /* --- CELULAR --- */
 @media (max-width: 768px) {
@@ -171,11 +167,6 @@ html body .btn-nav.disabled { background: var(--surface-2) !important; color: va
     html body #mangaGenres { text-align: center; }
     html body .fav-section { justify-content: center; }
 
-    html body .reader-nav { gap: 6px; padding: 10px 8px; }
-    html body .reader-nav .btn-nav,
-    html body .reader-nav .list-btn { padding: 8px 12px; font-size: 0.78rem; white-space: nowrap; }
-    html body #chapterLabelTop,
-    html body #chapterLabelBottom { min-width: 0; font-size: 0.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
