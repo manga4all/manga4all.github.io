@@ -1,0 +1,72 @@
+/* ===== PORTADA ===== */
+html body .container { max-width: 1250px; margin: 0 auto; padding: 14px 20px; }
+html body .section-title { margin: 22px 0 16px !important; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.section-head a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+
+/* --- HÉROE --- */
+.hero { position: relative; overflow: hidden; height: clamp(520px, 74vh, 660px); background: #0b0b10; color: #fff; margin-top: 5px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 0 100%); }
+.hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0.7s; }
+.hero-slide.active { opacity: 1; visibility: visible; }
+.hero-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; object-position: center 30%; filter: blur(22px) saturate(1.35) brightness(0.5); }
+.hero-slide::after { content: ""; position: absolute; inset: 0;
+    background: repeating-conic-gradient(from 0deg at 76% 48%, rgba(255,255,255,0.07) 0 0.5deg, transparent 0.5deg 4deg),
+                linear-gradient(90deg, rgba(5,5,9,0.92) 0%, rgba(5,5,9,0.55) 50%, rgba(5,5,9,0.15) 100%); }
+.hero-inner { position: relative; z-index: 2; height: 100%; max-width: 1250px; margin: 0 auto; padding: 0 20px 30px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 50px; }
+.hero-kicker { display: inline-block; background: linear-gradient(100deg, var(--accent), var(--accent-2)); padding: 5px 16px; font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; transform: skewX(-12deg); }
+html body .hero h2, html body .hero h1 { font-family: 'Anton', sans-serif !important; font-weight: 400; text-transform: uppercase; line-height: 1.04; margin: 18px 0 14px; font-size: clamp(2.3rem, 6.4vw, 5rem); text-shadow: 4px 4px 0 rgba(255, 31, 90, 0.75); overflow-wrap: anywhere; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.hero-tags span { border: 1px solid rgba(255,255,255,0.35); border-radius: 20px; padding: 3px 12px; font-size: 0.75rem; }
+.hero-desc { max-width: 56ch; color: #d6d6e0; line-height: 1.7; margin-bottom: 26px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-actions a { text-decoration: none; color: #fff; font-weight: 800; padding: 14px 28px; border-radius: 30px; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.4); transition: transform 0.2s; }
+.hero-actions a.primary { border: 0; background: linear-gradient(100deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 30px rgba(255, 31, 90, 0.45); }
+.hero-actions a:hover { transform: translateY(-3px); }
+.hero-art img { display: block; width: clamp(230px, 24vw, 310px); aspect-ratio: 2 / 3; object-fit: cover; border: 6px solid #fff; border-radius: 6px; transform: rotate(4deg); box-shadow: -18px 18px 0 var(--accent), 0 30px 60px rgba(0,0,0,0.7); }
+.hero-dots { position: absolute; z-index: 3; bottom: 52px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.hero-dots button { width: 26px; height: 6px; border: 0; cursor: pointer; background: rgba(255,255,255,0.35); transform: skewX(-20deg); transition: width 0.25s; }
+.hero-dots button.active { width: 52px; background: var(--accent); }
+.hero-loading { height: 100%; display: grid; place-content: center; text-align: center; }
+.hero-loading span { color: var(--accent); }
+
+/* --- FILAS DESLIZABLES --- */
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 18px; overflow-x: auto; padding: 8px 4px 16px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.rail > * { scroll-snap-align: start; }
+#continue-track { grid-auto-columns: 290px; }
+.history-item { display: flex; align-items: center; gap: 12px; padding: 10px; text-decoration: none; min-width: 0; }
+.history-item img { width: 58px; height: 84px; object-fit: cover; border-radius: 8px; }
+.history-item:hover { border-color: var(--accent) !important; }
+.history-item h3 { margin: 0; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-item p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+.history-item small { color: var(--accent); font-weight: 800; letter-spacing: 1px; }
+
+/* --- TARJETAS DE GÉNERO --- */
+.genre-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.genre-tile { position: relative; overflow: hidden; height: 120px; border-radius: var(--radius); text-decoration: none; color: #fff; display: flex; align-items: flex-end; padding: 14px 18px; background: #222; }
+.genre-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; transition: transform 0.4s; }
+.genre-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(75deg, rgba(255,31,90,0.85), rgba(10,10,14,0.35) 75%); }
+.genre-tile span { position: relative; z-index: 1; font-family: 'Anton', sans-serif !important; font-size: 1.5rem; text-transform: uppercase; }
+.genre-tile:hover img { transform: scale(1.12); }
+
+#featured-manga-grid.manga-grid { margin-top: 0; }
+
+@media (min-width: 1024px) { html body #featured-manga-grid { grid-template-columns: repeat(6, 1fr); } }
+
+@media (max-width: 768px) {
+    .hero { height: 560px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 0 100%); }
+    .hero-inner { grid-template-columns: 1fr; align-content: center; justify-items: center; text-align: center; gap: 16px; padding-bottom: 46px; }
+    .hero-art { order: -1; }
+    .hero-art img { width: 140px; border-width: 4px; box-shadow: -10px 10px 0 var(--accent); }
+    html body .hero h2 { margin: 10px 0; font-size: clamp(1.8rem, 9vw, 2.8rem); }
+    .hero-tags, .hero-actions { justify-content: center; }
+    .hero-desc { -webkit-line-clamp: 2; font-size: 0.85rem; margin-bottom: 16px; }
+    .hero-actions a { padding: 11px 20px; }
+    .hero-dots { bottom: 30px; }
+    .rail { grid-auto-columns: 132px; gap: 10px; }
+    #continue-track { grid-auto-columns: 250px; }
+    .genre-tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .genre-tile { height: 92px; }
+    .genre-tile span { font-size: 1.15rem; }
+}

@@ -20,7 +20,7 @@ window.switchTab = (tabId) => {
     document.querySelectorAll('.tab-pane').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
     document.getElementById(`tab-${tabId}`).classList.add('active');
-    if (event) event.currentTarget.classList.add('active');
+    document.getElementById(`btn-${tabId}`)?.classList.add("active");
 };
 
 async function loadUserFavorites(favIds) {

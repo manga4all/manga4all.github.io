@@ -278,6 +278,24 @@
             });
 
             buildDynamicGenreFilters(Array.from(genresSet).sort());
+
+            // Filtros que llegan desde el menú (?genre= / ?sort=)
+            const urlParams = new URLSearchParams(window.location.search);
+            const sortParam = urlParams.get("sort");
+            if (sortParam === "random" && masterMangasArray.length) {
+                const pick = masterMangasArray[Math.floor(Math.random() * masterMangasArray.length)];
+                window.location.replace("manga.html?id=" + pick.id);
+                return;
+            }
+            if (sortParam === "new") {
+                currentSortOrder = "new";
+                document.querySelectorAll(".filter-btn").forEach(b => { if (/A - Z/.test(b.textContent)) b.classList.remove("active"); });
+            }
+            const genreParam = urlParams.get("genre");
+            if (genreParam) {
+                currentGenreFilter = genreParam;
+                document.querySelectorAll("#genre-container .filter-btn").forEach(b => b.classList.toggle("active", b.textContent === genreParam));
+            }
             processAndRenderEcosystem();
         } catch (error) {
             console.error("Error al cargar el directorio:", error);
@@ -309,6 +327,7 @@
         processedMangasArray.sort((a, b) => {
             const titleA = (a.title || "").trim().toLowerCase();
             const titleB = (b.title || "").trim().toLowerCase();
+            if (currentSortOrder === "new") return (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
             return currentSortOrder === "asc" ? titleA.localeCompare(titleB) : titleB.localeCompare(titleA);
         });
 
@@ -342,7 +361,7 @@
 
             card.innerHTML = `
                 <a href="${linkUrl}">
-                    <img src="${coverImg}" alt="${manga.title}" loading="lazy">
+                    <img referrerpolicy="no-referrer" loading="lazy" src="${coverImg}" alt="${manga.title}" loading="lazy">
                 </a>
                 <h3>${manga.title || "Manga Sin Título"}</h3>
                 <a href="${linkUrl}" class="read-btn">Leer</a>

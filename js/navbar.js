@@ -20,31 +20,46 @@ const provider = new GoogleAuthProvider();
 const isInMangaFolder = window.location.pathname.includes('/manga/');
 const prefix = isInMangaFolder ? '../' : '';
 
-// Inyectar HTML original + Elementos del Menú Móvil integrados directamente
+// MODO CLARO / OSCURO (se recuerda en este navegador)
+const THEME_KEY = 'm4a_theme';
+const savedTheme = localStorage.getItem(THEME_KEY)
+    || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+document.documentElement.dataset.theme = savedTheme;
+
+const GENRES = ['Acción', 'Aventura', 'Comedia', 'Drama', 'Fantasía', 'Romance', 'Isekai', 'Seinen', 'Shonen', 'Shoujo', 'Horror', 'Misterio', 'Deporte', 'Slice of Life', 'Sobrenatural'];
+const genreLinks = GENRES.map(g => `<a href="${prefix}directory.html?genre=${encodeURIComponent(g)}">${g}</a>`).join('');
+
+const links = `
+    <a href="${prefix}index.html">Inicio</a>
+    <a href="${prefix}directory.html">Directorio</a>
+    <a href="${prefix}directory.html?sort=new">Novedades</a>
+    <a href="${prefix}perfil.html#favs">Favoritos</a>
+    <a href="${prefix}perfil.html#history">Historial</a>
+    <a href="${prefix}directory.html?sort=random">🎲 Sorpréndeme</a>`;
+
+// Inyectar el menú
 const navContainer = document.getElementById('main-navbar');
 if (navContainer) {
     navContainer.innerHTML = `
         <nav class="main-navbar">
-            <div class="nav-left">
-                <a href="${prefix}index.html" class="nav-logo">MANGA 4 ALL</a>
-                <div class="nav-main-links">
-                    <a href="${prefix}index.html">Inicio</a>
-                    <a href="${prefix}directory.html">Directorio</a>
+            <a href="${prefix}index.html" class="nav-logo">MANGA <b>4</b> ALL</a>
+            <div class="nav-main-links">
+                ${links}
+                <div class="nav-drop" id="genreDrop">
+                    <button type="button" id="genreDropBtn" aria-expanded="false">Géneros ▾</button>
+                    <div class="nav-drop-panel">${genreLinks}</div>
                 </div>
             </div>
             <div class="nav-search-container">
                 <input type="text" id="globalSearch" placeholder="Buscar manga...">
             </div>
+            <button type="button" class="icon-btn" id="themeToggle"></button>
             <div class="nav-auth-area" id="auth-content"></div>
-
-            <!-- BOTÓN HAMBURGUESA INTEGRADO -->
-            <button class="mobile-burger-btn" id="burgerToggleBtn" aria-label="Abrir Menú">☰</button>
-
-            <!-- MENÚ FLOTANTE MÓVIL CON ÁREA DE LOGIN/PERFIL -->
+            <button type="button" class="icon-btn mobile-burger-btn" id="burgerToggleBtn" aria-label="Abrir menú">☰</button>
             <div class="mobile-drawer-menu" id="mobileDrawer">
                 <div class="drawer-links">
-                    <a href="${prefix}index.html">Inicio</a>
-                    <a href="${prefix}directory.html">Directorio</a>
+                    ${links}
+                    <div class="drawer-genres">${genreLinks}</div>
                     <div class="mobile-auth-wrapper" id="mobile-auth-content"></div>
                 </div>
             </div>
@@ -80,6 +95,28 @@ if (navContainer) {
             </div>
         </div>
     `;
+
+    const themeToggle = document.getElementById('themeToggle');
+    const paintToggle = () => {
+        const light = document.documentElement.dataset.theme === 'light';
+        themeToggle.textContent = light ? '🌙' : '☀️';
+        themeToggle.setAttribute('aria-label', light ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+    };
+    paintToggle();
+    themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem(THEME_KEY, next);
+        paintToggle();
+    });
+
+    const genreDrop = document.getElementById('genreDrop');
+    const genreBtn = document.getElementById('genreDropBtn');
+    document.addEventListener('click', (e) => {
+        const open = genreBtn.contains(e.target) && !genreDrop.classList.contains('open');
+        genreDrop.classList.toggle('open', open);
+        genreBtn.setAttribute('aria-expanded', open);
+    });
 
     // LÓGICA DE APERTURA Y CIERRE DEL MENÚ MÓVIL
     const burgerToggleBtn = document.getElementById('burgerToggleBtn');

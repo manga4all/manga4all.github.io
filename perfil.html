@@ -94,5 +94,14 @@
 
     <script type="module" src="js/navbar.js"></script>
     <script type="module" src="js/perfil.js"></script>
+    <script type="module">
+        // Abre la pestaña pedida desde el menú (#favs / #history)
+        const openFromHash = () => {
+            const tab = location.hash.slice(1);
+            if ((tab === "favs" || tab === "history") && window.switchTab) window.switchTab(tab);
+        };
+        openFromHash();
+        window.addEventListener("hashchange", openFromHash);
+    </script>
 </body>
 </html>

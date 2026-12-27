@@ -1,184 +1,97 @@
 @import url("theme.css");
-/* ==========================================
-   RESET DE NAVEGACIÓN (DESKTOP / PC)
-   ========================================== */
-.main-navbar {
-    background: #070707 !important;
-    height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 5%;
-    border-bottom: 2px solid #ff0055;
-    position: fixed;
-    top: 0; left: 0; width: 100%;
-    z-index: 9999;
-    box-sizing: border-box;
-}
 
-/* IZQUIERDA: Logo y Links */
-.nav-left { display: flex; align-items: center; gap: 25px; min-width: 300px; }
-.nav-logo { color: #ff0055 !important; font-weight: 800; font-size: 1.6rem; text-decoration: none; text-transform: uppercase; }
-.nav-main-links { display: flex; gap: 15px; }
-.nav-main-links a { color: #eee !important; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: 0.3s; }
-.nav-main-links a:hover { color: #ff0055 !important; }
-
-/* CENTRO: Buscador */
-.nav-search-container {
-    position: absolute; left: 50%; transform: translateX(-50%);
-    width: 40%; max-width: 500px;
+/* ===== BARRA DE NAVEGACIÓN ===== */
+html body .main-navbar {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    width: 100%; height: 75px; box-sizing: border-box;
+    display: flex; align-items: center; gap: 18px; padding: 0 3%;
+    background: var(--nav-bg); backdrop-filter: blur(16px);
+    border: 0; border-bottom: 1px solid var(--border);
 }
+.main-navbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent 70%);
+}
+html body .nav-logo {
+    display: flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none;
+    font-family: 'Anton', sans-serif !important; font-size: 1.55rem; color: var(--text);
+}
+.nav-logo b {
+    font-family: inherit !important; font-weight: 400; color: #fff; padding: 0 9px;
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    transform: skewX(-10deg);
+}
+.nav-main-links { display: flex; align-items: center; gap: 2px; }
+.nav-main-links > a,
+.nav-drop > button {
+    background: none; border: 0; cursor: pointer; white-space: nowrap; text-decoration: none;
+    color: var(--text); font-size: 0.88rem; font-weight: 600; padding: 9px 11px; border-radius: 10px;
+}
+.nav-main-links > a:hover,
+.nav-drop > button:hover { background: var(--accent-soft); color: var(--accent); }
+
+.nav-drop { position: relative; }
+.nav-drop-panel {
+    position: absolute; top: calc(100% + 8px); left: 0; width: 440px; padding: 14px;
+    display: none; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow);
+}
+.nav-drop.open .nav-drop-panel { display: grid; }
+.nav-drop-panel a,
+.drawer-genres a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; padding: 7px 9px; border-radius: 8px; }
+.nav-drop-panel a:hover { background: var(--accent-soft); color: var(--accent); }
+
+.nav-search-container { flex: 1; max-width: 380px; margin-left: auto; }
 .nav-search-container input {
-    width: 100%; background: #1a1a1a; border: 1px solid #333;
-    padding: 10px 20px; border-radius: 25px; color: white;
-    outline: none; font-size: 0.9rem; transition: 0.3s;
-    box-sizing: border-box;
+    width: 100%; box-sizing: border-box; padding: 10px 18px; outline: none; font-size: 0.88rem;
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 25px;
 }
-.nav-search-container input:focus { border-color: #ff0055; background: #222; }
+.nav-search-container input:focus { border-color: var(--accent); }
 
-/* DERECHA: Botones */
-.nav-auth-area { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-width: 300px; }
-.btn-login { background: #ff0055; color: white !important; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
-.btn-register { background: #333; color: white !important; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+.icon-btn {
+    width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; cursor: pointer; font-size: 1.05rem;
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+}
+.icon-btn:hover { border-color: var(--accent); }
+.nav-auth-area { display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0; }
+html body .btn-login { background: linear-gradient(100deg, var(--accent), var(--accent-2)); color: #fff; border: 0; padding: 10px 20px; border-radius: 22px; font-weight: 700; cursor: pointer; font-size: 0.85rem; white-space: nowrap; }
+.user-capsule { display: flex; align-items: center; gap: 10px; background: var(--surface-2); padding: 5px 14px; border-radius: 30px; border: 1px solid var(--border); }
+.user-capsule img { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+html body .user-capsule span { color: var(--text) !important; }
 
-/* ELEMENTOS MÓVIL (OCULTOS EN PC) */
-.mobile-burger-btn,
-.mobile-drawer-menu {
-    display: none;
-}
+.mobile-burger-btn, .mobile-drawer-menu { display: none; }
 
-/* MODAL AUTH */
-.auth-modal-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.9);
-    display: none; align-items: center; justify-content: center; z-index: 10000;
-}
-.auth-modal {
-    background: #111; width: 90%; max-width: 400px; padding: 40px;
-    border-radius: 20px; border: 1px solid #ff0055; text-align: center; position: relative;
-    box-sizing: border-box;
-}
+/* ===== VENTANA DE INICIO DE SESIÓN ===== */
+.auth-modal-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; }
+.auth-modal { position: relative; width: 90%; max-width: 400px; box-sizing: border-box; padding: 40px; text-align: center; background: var(--surface); border: 1px solid var(--accent); border-radius: 20px; }
+html body .auth-modal h2 { color: var(--text) !important; }
 .auth-input-group { margin-bottom: 15px; text-align: left; }
-.auth-input-group input { 
-    width: 100%; background: #000; border: 1px solid #333; padding: 12px; 
-    border-radius: 8px; color: white; margin-top: 5px; box-sizing: border-box;
-}
-.close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #555; }
+.auth-input-group input { width: 100%; box-sizing: border-box; margin-top: 5px; padding: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
+.close-modal { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+.auth-divider { margin: 20px 0; position: relative; height: 1px; border-bottom: 1px solid var(--border); }
+.auth-divider span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--surface); padding: 0 15px; color: var(--text-muted); font-size: 0.75rem; white-space: nowrap; }
 
-/* PERFIL LOGUEADO */
-.user-capsule { display: flex; align-items: center; gap: 10px; background: #1a1a1a; padding: 5px 15px; border-radius: 30px; border: 1px solid #333; }
-.user-capsule img { 
-    width: 32px; 
-    height: 32px; 
-    border-radius: 50%; 
-    border: 2px solid #ff0055; 
-    object-fit: cover; 
+/* ===== PANTALLAS MEDIANAS Y CELULAR: menú desplegable ===== */
+@media (max-width: 1180px) {
+    html body .nav-main-links, html body .nav-auth-area { display: none; }
+    html body .mobile-burger-btn { display: block; }
+    html body .mobile-drawer-menu {
+        position: fixed; top: 75px; right: 0; width: min(100%, 420px); max-height: calc(100vh - 75px);
+        overflow-y: auto; box-sizing: border-box; padding: 18px; z-index: 10000;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 0 0 0 18px; box-shadow: var(--shadow);
+    }
+    html body .mobile-drawer-menu.open { display: block; }
+    .drawer-links { display: flex; flex-direction: column; gap: 4px; }
+    .drawer-links > a { color: var(--text); text-decoration: none; font-weight: 600; padding: 11px 12px; border-radius: 10px; }
+    .drawer-links > a:hover { background: var(--accent-soft); color: var(--accent); }
+    .drawer-genres { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .drawer-genres a { border: 1px solid var(--border); border-radius: 20px; }
+    .mobile-auth-wrapper { display: flex; justify-content: center; margin-top: 10px; }
 }
-
-.auth-divider {
-    margin: 20px 0;
-    position: relative;
-    border-bottom: 1px solid #333;
-    height: 1px;
-}
-.auth-divider span {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: #111;
-    padding: 0 15px;
-    color: #555;
-    font-size: 0.75rem;
-}
-
-/* ==========================================
-   REGLAS EXCLUSIVAS PARA MÓVIL (< 768px)
-   ========================================== */
 @media (max-width: 768px) {
-    .main-navbar {
-        padding: 0 12px;
-        gap: 8px;
-    }
-
-    .nav-left {
-        min-width: auto;
-        gap: 0;
-    }
-    .nav-logo {
-        font-size: 1.1rem;
-    }
-
-    /* Ocultar elementos horizontales de escritorio */
-    .nav-main-links,
-    .nav-auth-area {
-        display: none !important;
-    }
-
-    /* Buscador adaptado al centro */
-    .nav-search-container {
-        position: relative;
-        left: 0;
-        transform: none;
-        width: 100%;
-        max-width: none;
-    }
-    .nav-search-container input {
-        padding: 6px 12px;
-        font-size: 0.8rem;
-    }
-
-    /* Botón Hamburguesa */
-    .mobile-burger-btn {
-        display: block !important;
-        background: transparent;
-        border: none;
-        color: white;
-        font-size: 1.6rem;
-        cursor: pointer;
-        padding: 5px;
-        line-height: 1;
-        z-index: 10001;
-    }
-
-    /* Menú flotante al desplegar */
-    .mobile-drawer-menu {
-        position: fixed;
-        top: 75px;
-        left: 0;
-        width: 100%;
-        background: #070707;
-        border-bottom: 2px solid #ff0055;
-        padding: 20px 0;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.9);
-        z-index: 10000;
-    }
-
-    .mobile-drawer-menu.open {
-        display: block !important;
-    }
-
-    .drawer-links {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .drawer-links a {
-        color: #eee !important;
-        text-decoration: none;
-        font-size: 1.2rem;
-        font-weight: 600;
-    }
-
-    .drawer-links a:hover {
-        color: #ff0055 !important;
-    }
-
-    .mobile-auth-wrapper {
-        margin-top: 10px;
-        display: flex;
-        justify-content: center;
-        width: 100%;
-    }
+    html body .main-navbar { gap: 8px; padding: 0 10px; }
+    html body .nav-logo { font-size: 1.05rem; gap: 4px; }
+    html body .nav-search-container { max-width: none; }
+    html body .nav-search-container input { font-size: 16px; padding: 8px 12px; }
+    .icon-btn { width: 36px; height: 36px; }
 }
