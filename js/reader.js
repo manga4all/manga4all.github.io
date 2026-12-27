@@ -1,6 +1,7 @@
 import { db } from "./firebase.js";
 import { collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 import { userReady, getProgress, saveProgress, clearProgress } from "./progress.js";
+import { recordPages, recordChapter } from "./rewards.js";
 
 const params = new URLSearchParams(location.search);
 const mangaId = params.get("manga");
@@ -170,6 +171,25 @@ document.addEventListener("click", (e) => {
     e.preventDefault();
     go(link.href);
 });
+
+// Puntos: cuenta las páginas en las que de verdad te detienes
+const seen = new Set();
+let pending = 0, seconds = 0, finished = false;
+const flushPages = () => { if (pending) { recordPages(pending); pending = 0; } };
+
+setInterval(() => {
+    if (!tracking || document.hidden) return;
+    seconds += 1.5;
+    const page = currentPage();
+    if (!seen.has(page)) { seen.add(page); pending++; }
+    if (pending >= 5) flushPages();
+    if (!finished && reachedEnd() && seconds >= 20 && seen.size >= Math.ceil(pages.length * 0.3)) {
+        finished = true;
+        flushPages();
+        recordChapter(mangaId, number);
+    }
+}, 1500);
+addEventListener("pagehide", flushPages);
 
 $("toTop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 

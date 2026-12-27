@@ -4,104 +4,120 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Perfil - Manga 4 All</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/perfil.css?v=4">
+    <script>document.documentElement.dataset.theme = localStorage.getItem("m4a_theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
 </head>
 <body>
 
     <div id="main-navbar"></div>
 
-    <div class="profile-layout">
-        <aside class="profile-sidebar">
-            <div class="avatar-edit-container">
-                <img src="img/default-user.png" id="profileAvatar" alt="Avatar">
-                <label for="avatarUpload" class="edit-overlay">
-                    <span>Cambiar</span>
-                </label>
-                <input type="file" id="avatarUpload" accept="image/*" style="display:none;">
+    <main class="profile">
+        <section class="profile-card">
+            <div class="avatar" id="avatarFrame">
+                <img id="profileAvatar" alt="Tu avatar">
+                <label for="avatarUpload" class="user-only">Cambiar</label>
+                <input type="file" id="avatarUpload" accept="image/*" hidden>
+                <img id="avatarEmblem" alt="Emblema equipado" hidden>
             </div>
-            <h2 id="userNameDisplay">Cargando...</h2>
-            <p id="userEmailDisplay">---</p>
-            
-            <nav class="profile-menu">
-                <button class="menu-btn active" id="btn-info" onclick="switchTab('info')">👤 Mis Datos</button>
-                <button class="menu-btn" id="btn-favs" onclick="switchTab('favs')">❤️ Favoritos</button>
-                <button class="menu-btn" id="btn-history" onclick="switchTab('history')">📖 Seguir leyendo</button>
-            </nav>
-        </aside>
+            <div class="profile-id">
+                <h1 id="userName">Cargando...</h1>
+                <p id="userTitle"></p>
+                <div class="bar"><i id="levelBar"></i></div>
+                <small id="levelText"></small>
+            </div>
+            <div class="profile-numbers">
+                <div><b id="numPoints">0</b><span>puntos</span></div>
+                <div><b id="numStreak">0</b><span>racha 🔥</span></div>
+                <div><b id="numEmblems">0</b><span>emblemas</span></div>
+            </div>
+        </section>
 
-        <main class="profile-content">
-            <section id="tab-info" class="tab-pane active">
-                <h3>Información Personal</h3>
-                <div class="info-form">
-                    <div class="input-group">
-                        <label>Nombre de Usuario</label>
-                        <input type="text" id="editName" placeholder="Tu nombre">
-                    </div>
-                    <div class="input-group">
-                        <label>País / Ubicación</label>
-                        <select id="editCountry">
-                            <option value="">Seleccionar...</option>
-                            <option value="GT">Guatemala</option>
-                            <option value="MX">México</option>
-                            <option value="ES">España</option>
-                            <option value="AR">Argentina</option>
-                            <option value="CL">Chile</option>
-                            <option value="CO">Colombia</option>
-                            <option value="PE">Perú</option>
-                            <option value="US">Estados Unidos</option>
-                        </select>
-                    </div>
-                    <button class="save-btn" id="saveProfileBtn">Guardar Cambios</button>
-                </div>
+        <p class="guest-note" id="guestNote" hidden>
+            Estás como visitante: tus puntos se guardan solo en este navegador.
+            <button type="button" id="guestLogin">Crear cuenta o entrar</button>
+        </p>
 
-                <hr style="margin: 40px 0; border: 0; border-top: 1px solid #222;">
+        <nav class="tabs" id="tabs">
+            <button type="button" data-tab="summary">📊 Resumen</button>
+            <button type="button" data-tab="emblems">🏅 Emblemas</button>
+            <button type="button" data-tab="history">📖 Seguir leyendo</button>
+            <button type="button" data-tab="favs">❤️ Favoritos</button>
+            <button type="button" data-tab="settings" class="user-only">⚙️ Ajustes</button>
+        </nav>
 
-                <h3>Seguridad</h3>
-                <div class="info-form">
-                    <p style="font-size: 0.85rem; color: #888; margin-bottom: 15px;">
-                        Para crear o cambiar tu contraseña (ideal si entras con Google), te enviaremos un enlace seguro a tu correo.
-                    </p>
-                    <button class="save-btn" id="sendResetBtn" style="background: #333; border: 1px solid #444; width: 100%;">
-                        📧 Enviar correo de restablecimiento
-                    </button>
+        <section class="pane" id="tab-summary">
+            <div class="summary-grid">
+                <div class="box">
+                    <h2>Misiones de hoy</h2>
+                    <ul id="missionList"></ul>
+                    <button type="button" class="chest-btn" id="chestBtn"></button>
                 </div>
-            </section>
+                <div class="box">
+                    <h2>Tus estadísticas</h2>
+                    <ul id="statList"></ul>
+                </div>
+                <div class="box">
+                    <h2>Cómo ganar puntos</h2>
+                    <ul>
+                        <li><span>Entrar cada día (sube con la racha)</span><em>10 a 50</em></li>
+                        <li><span>Cofre diario</span><em>10 a 50</em></li>
+                        <li><span>Página leída (máx. 100 al día)</span><em>1</em></li>
+                        <li><span>Capítulo terminado</span><em>15</em></li>
+                        <li><span>Manga nuevo</span><em>+20</em></li>
+                        <li><span>Misiones diarias</span><em>15 a 20</em></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-            <section id="tab-favs" class="tab-pane">
-                <div class="tab-header">
-                    <h3>Mis Mangas Favoritos</h3>
-                    <span class="count" id="favCount">0 Mangas</span>
-                </div>
-                <div class="manga-grid-perfil" id="favsGrid">
-                    <p class="empty-msg">Cargando favoritos...</p>
-                </div>
-            </section>
+        <section class="pane" id="tab-emblems">
+            <h2>Tienda de emblemas</h2>
+            <p class="hint">Canjea tus puntos. El emblema que equipes aparece junto a tu nombre.</p>
+            <div class="emblem-grid" id="shopGrid"></div>
+            <h2>Secretos por descubrir</h2>
+            <p class="hint">No se compran: aparecen cuando cumples el reto.</p>
+            <div class="emblem-grid" id="secretGrid"></div>
+        </section>
 
-            <section id="tab-history" class="tab-pane">
-                <div class="tab-header">
-                    <h3>Seguir leyendo</h3>
-                </div>
-                <div class="manga-grid-perfil" id="historyGrid">
-                    <p class="empty-msg">Cargando historial...</p>
-                </div>
-            </section>
-        </main>
-    </div>
+        <section class="pane" id="tab-history">
+            <h2>Seguir leyendo</h2>
+            <div class="shelf" id="historyGrid"></div>
+        </section>
+
+        <section class="pane" id="tab-favs">
+            <h2>Mis favoritos <small id="favCount"></small></h2>
+            <div class="shelf" id="favsGrid"></div>
+        </section>
+
+        <section class="pane" id="tab-settings">
+            <div class="box settings">
+                <h2>Información personal</h2>
+                <label>Nombre de usuario<input type="text" id="editName" maxlength="30"></label>
+                <label>País
+                    <select id="editCountry">
+                        <option value="">Seleccionar...</option>
+                        <option value="GT">Guatemala</option>
+                        <option value="MX">México</option>
+                        <option value="ES">España</option>
+                        <option value="AR">Argentina</option>
+                        <option value="CL">Chile</option>
+                        <option value="CO">Colombia</option>
+                        <option value="PE">Perú</option>
+                        <option value="US">Estados Unidos</option>
+                    </select>
+                </label>
+                <button type="button" class="primary" id="saveProfileBtn">Guardar cambios</button>
+                <h2>Seguridad</h2>
+                <p class="hint">Te enviamos un enlace al correo <b id="userEmail"></b> para crear o cambiar tu contraseña.</p>
+                <button type="button" class="secondary" id="sendResetBtn">📧 Enviar correo de restablecimiento</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>Manga 4 All © 2026</footer>
 
     <script type="module" src="js/navbar.js"></script>
-    <script type="module" src="js/perfil.js"></script>
-    <script type="module">
-        // Abre la pestaña pedida desde el menú (#favs / #history)
-        const openFromHash = () => {
-            const tab = location.hash.slice(1);
-            if ((tab === "favs" || tab === "history") && window.switchTab) window.switchTab(tab);
-        };
-        openFromHash();
-        window.addEventListener("hashchange", openFromHash);
-    </script>
+    <script type="module" src="js/perfil.js?v=3"></script>
 </body>
 </html>
