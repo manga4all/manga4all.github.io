@@ -33,7 +33,7 @@ if (navContainer) {
                 </div>
             </div>
             <div class="nav-search-container">
-                <input type="text" id="globalSearch" placeholder="Buscar manga o autor...">
+                <input type="text" id="globalSearch" placeholder="Buscar manga...">
             </div>
             <div class="nav-auth-area" id="auth-content"></div>
 
